@@ -4,9 +4,10 @@ struct ContentView: View {
     @State private var viewModel = SongViewModel()
     
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $viewModel.path) {
             List(viewModel.songs) { song in
-                NavigationLink(destination: SongDetailView(song: song)) {
+//                NavigationLink(destination: SongDetailView(song: song)) {
+                NavigationLink(value: song) {
                     HStack {
                         VStack(alignment: .leading) {
                             Text(song.title)
@@ -17,6 +18,9 @@ struct ContentView: View {
                         }
                     }
                 }
+            }
+            .navigationDestination(for: Song.self) { song in
+                SongDetailView(song: song)
             }
         }
     }
@@ -36,7 +40,7 @@ struct ContentView: View {
 
 struct SongDetailView: View {
     let song: Song
-    
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 15) {
@@ -50,7 +54,7 @@ struct SongDetailView: View {
                         .foregroundColor(.yellow)
                 }
                 .padding(.bottom, 10)
-                
+
                 Text(song.lyrics)
                     .font(.body)
                     .multilineTextAlignment(.leading)
